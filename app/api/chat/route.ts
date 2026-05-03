@@ -63,9 +63,9 @@ export async function POST(request: Request) {
 
     // Phase 2: If tool call detected, perform search and rebuild context
     let finalMessages: OpenAI.Chat.Completions.ChatCompletionMessageParam[]
+    let searchQuery: string | null = null
 
     if (toolCalls && toolCalls.length > 0) {
-      // Extract search query
       const searchToolCall = toolCalls.find(
         (tc) => tc.function.name === 'web_search'
       )
@@ -76,9 +76,9 @@ export async function POST(request: Request) {
           const query = args.query
 
           if (query) {
+            searchQuery = query
             const searchResults = await performSearch(query, tavilyKey)
 
-            // Build messages with search results appended as tool response
             finalMessages = [
               ...messages,
               { role: 'assistant' as const, content: null, tool_calls: toolCalls },
@@ -94,14 +94,12 @@ export async function POST(request: Request) {
             finalMessages = [...messages]
           }
         } catch {
-          // Failed to parse search arguments, proceed without search
           finalMessages = [...messages]
         }
       } else {
         finalMessages = [...messages]
       }
     } else {
-      // No tool call: use original messages directly (content already in response)
       finalMessages = [...messages]
     }
 
@@ -118,6 +116,12 @@ export async function POST(request: Request) {
     const readable = new ReadableStream({
       async start(controller) {
         try {
+          // Emit search metadata before content
+          if (searchQuery) {
+            controller.enqueue(
+              encoder.encode(`1:${JSON.stringify(searchQuery)}\n`)
+            )
+          }
           for await (const chunk of stream) {
             const delta = chunk.choices?.[0]?.delta
             if (delta?.content) {
@@ -128,6 +132,11 @@ export async function POST(request: Request) {
           controller.enqueue(encoder.encode('3:0\n'))
           controller.close()
         } catch {
+          if (searchQuery) {
+            controller.enqueue(
+              encoder.encode(`1:${JSON.stringify(searchQuery)}\n`)
+            )
+          }
           controller.enqueue(
             encoder.encode(`0:${JSON.stringify('\n\n[输出中断，请重试]')}\n`)
           )

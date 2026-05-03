@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useCallback, useRef } from 'react'
+import { useRouter } from 'next/navigation'
 import type { Agent, Message } from '@/lib/types'
 import { useConversation } from '@/hooks/useConversation'
 import { useAgents } from '@/hooks/useAgents'
@@ -11,6 +12,7 @@ import { InputBar } from './InputBar'
 import { generateId } from '@/lib/utils'
 
 export function ChatArea() {
+  const router = useRouter()
   const {
     activeConversation,
     loaded: convLoaded,
@@ -134,6 +136,7 @@ ${agent.systemPrompt}`
 
         const decoder = new TextDecoder()
         let fullContent = ''
+        let capturedSearch = false
 
         while (true) {
           const { done, value } = await reader.read()
@@ -150,6 +153,14 @@ ${agent.systemPrompt}`
                 fullContent += parsed
               } catch {
                 fullContent += text
+              }
+            } else if (line.startsWith('1:') && !capturedSearch) {
+              capturedSearch = true
+              try {
+                const query = JSON.parse(line.slice(2))
+                updateMessage(messageId, { searchQuery: query })
+              } catch {
+                // ignore parse error for search query
               }
             }
           }
@@ -181,6 +192,7 @@ ${agent.systemPrompt}`
           agentId: agent.id,
           agentName: agent.name,
           agentColor: agent.color,
+          agentIcon: agent.icon,
           content: '',
           round: currentRound,
           roundType,
@@ -276,9 +288,34 @@ ${agent.systemPrompt}`
 
   const isStreaming = phase === 'streaming'
   const showControls = phase === 'waiting-debate' && !isStreaming && messages.length > 0
+  const noKeysSet = !keys.deepseek && !keys.qianwen && !keys.openai
 
   return (
     <div className="flex-1 flex flex-col h-full">
+      {/* First-time banner */}
+      {noKeysSet && hasAgents && (
+        <div className="px-8 pt-4">
+          <div className="max-w-5xl mx-auto">
+            <button
+              onClick={() => router.push('/api-keys')}
+              className="w-full glass-card px-4 py-3 rounded-xl flex items-center gap-2 text-left
+                         hover:bg-white/80 transition-all group"
+            >
+              <span className="material-symbols-outlined text-primary text-sm">info</span>
+              <span className="text-sm text-on-surface flex-1">
+                已为你预置 3 个智能体，请前往{' '}
+                <span className="text-primary font-bold underline underline-offset-2">API 密钥</span>
+                {' '}填写 Key 后开始对话 →
+              </span>
+              <span className="material-symbols-outlined text-on-surface-variant text-sm
+                              group-hover:translate-x-1 transition-transform">
+                arrow_forward
+              </span>
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Messages area */}
       <div className="flex-1 overflow-y-auto px-8 py-6">
         <div className="max-w-5xl mx-auto">

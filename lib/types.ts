@@ -17,6 +17,7 @@ export interface Message {
   agentId?: string
   agentName?: string
   agentColor?: string
+  agentIcon?: string
   content: string
   round: number
   roundType: 'initial' | 'debate'

@@ -33,13 +33,7 @@ export function AgentMessage({
           }}
         >
           <span className="material-symbols-outlined text-white text-sm">
-            {message.agentName === '查理·芒格' || message.agentName === '理性分析师'
-              ? 'account_balance'
-              : message.agentName === '阿尔弗雷德·阿德勒' || message.agentName === '魔鬼代言人'
-              ? 'psychology'
-              : message.agentName === '安德烈·卡帕西' || message.agentName === '创意思考者'
-              ? 'model_training'
-              : 'smart_toy'}
+            {message.agentIcon || 'smart_toy'}
           </span>
         </div>
         <div className="flex items-center">
