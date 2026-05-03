@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "secondary-fixed-dim": "#ffb0cd",
+                "tertiary": "#994100",
+                "surface-container-lowest": "#ffffff",
+                "surface-variant": "#e3dfff",
+                "outline": "#7b7486",
+                "surface-container": "#efebff",
+                "on-primary": "#ffffff",
+                "surface-container-highest": "#e3dfff",
+                "on-primary-fixed-variant": "#5516be",
+                "surface-tint": "#6d3bd7",
+                "tertiary-fixed": "#ffdbca",
+                "primary": "#6b38d4",
+                "on-secondary": "#ffffff",
+                "tertiary-fixed-dim": "#ffb690",
+                "surface-container-low": "#f6f2ff",
+                "on-tertiary-container": "#fffbff",
+                "primary-fixed": "#e9ddff",
+                "surface-dim": "#dad6ff",
+                "surface-bright": "#fcf8ff",
+                "on-secondary-fixed": "#3e0022",
+                "outline-variant": "#cbc3d7",
+                "tertiary-container": "#c05400",
+                "on-secondary-fixed-variant": "#8c0053",
+                "on-surface": "#181445",
+                "primary-fixed-dim": "#d0bcff",
+                "on-error": "#ffffff",
+                "secondary-container": "#fd56a7",
+                "inverse-primary": "#d0bcff",
+                "on-primary-container": "#fffbff",
+                "on-tertiary-fixed-variant": "#783200",
+                "surface": "#fcf8ff",
+                "inverse-surface": "#2d2a5b",
+                "background": "#fcf8ff",
+                "primary-container": "#8455ef",
+                "secondary-fixed": "#ffd9e4",
+                "on-tertiary": "#ffffff",
+                "inverse-on-surface": "#f3eeff",
+                "on-primary-fixed": "#23005c",
+                "secondary": "#b4136d",
+                "on-secondary-container": "#600037",
+                "on-surface-variant": "#494454",
+                "on-background": "#181445",
+                "surface-container-high": "#e9e5ff",
+                "on-error-container": "#93000a",
+                "on-tertiary-fixed": "#341100",
+                "error": "#ba1a1a",
+                "error-container": "#ffdad6"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.5rem",
+                "lg": "0.75rem",
+                "xl": "1rem",
+                "2xl": "1.5rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "xs": "4px",
+                "md": "24px",
+                "lg": "40px",
+                "sm": "12px",
+                "xl": "64px",
+                "base": "8px",
+                "gutter": "16px",
+                "container-padding": "24px",
+                "margin": "40px"
+        },
+        "fontFamily": {
+                "h1": ["Plus Jakarta Sans"],
+                "label-md": ["Plus Jakarta Sans"],
+                "h2": ["Plus Jakarta Sans"],
+                "caption": ["Plus Jakarta Sans"],
+                "display": ["Plus Jakarta Sans"],
+                "body-lg": ["Plus Jakarta Sans"],
+                "body-md": ["Plus Jakarta Sans"],
+                "headline-xl": ["Plus Jakarta Sans"],
+                "headline-lg": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+                "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+        }
+      },
+    },
+  }
+</script>
+<style>
+        body {
+            background: linear-gradient(135deg, #fcf8ff 0%, #e9e5ff 50%, #f6f2ff 100%);
+            background-attachment: fixed;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(107, 56, 212, 0.08);
+        }
+        .glass-sidebar {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .custom-input {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(107, 56, 212, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .custom-input:focus {
+            border-color: #6b38d4;
+            box-shadow: 0 0 15px rgba(107, 56, 212, 0.1);
+            outline: none;
+        }
+        .vibrant-gradient {
+            background: linear-gradient(135deg, #6b38d4 0%, #8455ef 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-on-surface font-body-md selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+<div class="flex min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="w-72 flex flex-col gap-6 p-6 h-screen sticky left-0 glass-sidebar">
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-full flex items-center justify-center bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-primary" data-icon="hub">hub</span>
+</div>
+<div>
+<h2 class="text-primary font-bold font-h1 text-sm uppercase tracking-widest">Command Center</h2>
+<p class="text-[10px] text-outline uppercase tracking-tighter">Precision Intelligence</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1 mt-4">
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-primary/5 rounded-lg transition-all font-label-md text-sm uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-primary/5 rounded-lg transition-all font-label-md text-sm uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span>Neural Network</span>
+</a>
+<!-- Active Tab: API Keys -->
+<a class="flex items-center gap-4 vibrant-gradient text-white rounded-xl font-bold shadow-lg shadow-primary/20 px-4 py-3 font-label-md text-sm uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="vpn_key">vpn_key</span>
+<span>API Keys</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-primary/5 rounded-lg transition-all font-label-md text-sm uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-primary/10 flex flex-col gap-1">
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary px-4 py-2 hover:bg-primary/5 transition-all font-label-md text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary px-4 py-2 hover:bg-primary/5 transition-all font-label-md text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span>Docs</span>
+</a>
+<button class="mt-4 w-full bg-white/50 border border-primary/20 text-primary font-bold py-3 px-4 rounded-xl hover:bg-primary/10 active:scale-95 transition-all font-label-md text-xs uppercase tracking-widest">
+                    Initiate Session
+                </button>
+</div>
+</aside>
+<!-- Main Canvas Content -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar Component -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-8 py-4 bg-white/20 backdrop-blur-xl border-b border-primary/5">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-bold tracking-tighter text-primary uppercase font-display">Roundtable AI</span>
+<nav class="hidden md:flex gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-sm" href="#">Arena</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-sm" href="#">Agents</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-sm" href="#">Archive</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors p-2" data-icon="notifications">notifications</span>
+<div class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors p-2" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<!-- Screen Content -->
+<div class="max-w-4xl w-full mx-auto px-margin py-12 flex flex-col gap-12">
+<!-- Hero Section / Header -->
+<section class="flex flex-col gap-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 w-fit">
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="security" data-weight="fill">security</span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest font-label-md">Secure Infrastructure</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface">API Key Management</h1>
+<p class="text-on-surface-variant max-w-xl text-body-md leading-relaxed"> Configure your cryptographic tokens to connect Roundtable AI with external neural processing units and search protocols. </p>
+</section>
+<!-- Configuration Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- OpenAI Card -->
+<div class="glass-card p-6 rounded-2xl flex flex-col gap-6 relative overflow-hidden group">
+<div class="absolute top-0 left-0 h-1 w-full vibrant-gradient opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/10 group-hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="hub">hub</span>
+</div>
+<h3 class="font-bold text-lg text-on-surface">OpenAI</h3>
+</div>
+<span class="text-[10px] font-bold px-2 py-1 bg-green-500/10 text-green-600 border border-green-200 rounded-lg uppercase">Active</span>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-[10px] text-outline uppercase tracking-widest font-bold">API Access Token</label>
+<div class="flex flex-col gap-3">
+<input class="custom-input w-full px-4 py-3 rounded-xl text-sm font-mono text-on-surface-variant" placeholder="sk-..." type="password" value="sk-••••••••••••••••••••••••"/>
+<button class="w-full vibrant-gradient text-white font-bold py-2 rounded-xl hover:shadow-lg hover:shadow-primary/30 active:scale-[0.98] transition-all text-sm uppercase tracking-widest font-label-md">Save Key</button>
+</div>
+</div>
+</div>
+<!-- DeepSeek Card -->
+<div class="glass-card p-6 rounded-2xl flex flex-col gap-6 relative overflow-hidden group">
+<div class="absolute top-0 left-0 h-1 w-full vibrant-gradient opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/10 group-hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+</div>
+<h3 class="font-bold text-lg text-on-surface">DeepSeek</h3>
+</div>
+<span class="text-[10px] font-bold px-2 py-1 bg-outline/10 text-outline border border-outline/20 rounded-lg uppercase">Not Set</span>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-[10px] text-outline uppercase tracking-widest font-bold">Secret Token</label>
+<div class="flex flex-col gap-3">
+<input class="custom-input w-full px-4 py-3 rounded-xl text-sm font-mono text-on-surface-variant" placeholder="ds-..." type="password" value=""/>
+<button class="w-full vibrant-gradient text-white font-bold py-2 rounded-xl hover:shadow-lg hover:shadow-primary/30 active:scale-[0.98] transition-all text-sm uppercase tracking-widest font-label-md">Save Key</button>
+</div>
+</div>
+</div>
+<!-- Tavily Card -->
+<div class="glass-card p-6 rounded-2xl flex flex-col gap-6 relative overflow-hidden group">
+<div class="absolute top-0 left-0 h-1 w-full vibrant-gradient opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/10 group-hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="travel_explore">travel_explore</span>
+</div>
+<h3 class="font-bold text-lg text-on-surface">Tavily</h3>
+</div>
+<span class="text-[10px] font-bold px-2 py-1 bg-green-500/10 text-green-600 border border-green-200 rounded-lg uppercase">Active</span>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-[10px] text-outline uppercase tracking-widest font-bold">Search API Key</label>
+<div class="flex flex-col gap-3">
+<input class="custom-input w-full px-4 py-3 rounded-xl text-sm font-mono text-on-surface-variant" placeholder="tvly-..." type="password" value="tvly-••••••••••••••••••••••••"/>
+<button class="w-full vibrant-gradient text-white font-bold py-2 rounded-xl hover:shadow-lg hover:shadow-primary/30 active:scale-[0.98] transition-all text-sm uppercase tracking-widest font-label-md">Save Key</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Visual & Security Note -->
+<div class="grid grid-cols-1 md:grid-cols-5 gap-6 items-center">
+<div class="md:col-span-3 flex flex-col gap-6">
+<div class="glass-card p-8 rounded-2xl border-l-4 border-primary bg-gradient-to-r from-primary/5 to-transparent">
+<div class="flex gap-4 items-start">
+<div class="mt-1">
+<span class="material-symbols-outlined text-primary text-[24px]" data-icon="encrypted">encrypted</span>
+</div>
+<div class="flex flex-col gap-2">
+<h4 class="font-bold text-on-surface uppercase tracking-wider text-sm font-h1">End-to-End Local Storage</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                                        Keys are stored locally in your browser and never uploaded to our servers. All neural communication is encrypted client-side before dispatch to external API endpoints.
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+<div class="md:col-span-2">
+<div class="relative aspect-video rounded-2xl overflow-hidden glass-card group">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" data-alt="A luminous, ethereal neural network visualization with soft purple and white glows." src="https://lh3.googleusercontent.com/aida/ADBb0ujT8icNfsYfkyfWrO_eHsFFpKc8Iki1VJ5OEphZktgbz2KsHtZl4KSXRNjfxZmjRgDEiHEci2EGbyf6vN5tKBFtrMNE_eF70837yuKJPuARlSVtUJK52pHPBxABeyJ5pt6eegdsSK948eA28bAx9mOro-Cnp_wReTxJqpsdjS5U3giI6e0IB_fB7ArEK2V0hTNtp945OPs5KmH57pmWfSw3RxNRItEHnrMmIRyqG4LG-oMwx8nhaE0xRNgo8h27VB9Qq6PBEXq0ZQs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 flex flex-col">
+<span class="text-[10px] text-primary font-black uppercase tracking-widest">System Visualizer</span>
+<span class="text-[8px] text-outline uppercase">Core Integrity: 100%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

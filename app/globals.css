@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── 背景：四角放射光晕 mesh，固定不滚动 ── */
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: #fcf8ff;
+  background-image:
+    radial-gradient(at 0%   0%,   rgba(132, 85, 239, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%,   rgba(253, 86, 167, 0.10) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(109, 59, 215, 0.15) 0px, transparent 50%),
+    radial-gradient(at 0%   100%, rgba(255,182, 144, 0.10) 0px, transparent 50%);
+}
+
+/* ── 玻璃面板：强（卡片）── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 32px rgba(109, 59, 215, 0.08);
+}
+
+/* ── 玻璃面板：中（消息气泡、弹窗）── */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(107, 56, 212, 0.05);
+}
+
+/* ── 玻璃面板：弱（侧边栏）── */
+.glass-sidebar {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ── 渐变主色（按钮、顶部装饰线）── */
+.vibrant-gradient {
+  background: linear-gradient(135deg, #6b38d4 0%, #8455ef 100%);
+}
+
+/* ── 输入框 ── */
+.custom-input {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(107, 56, 212, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.custom-input:focus {
+  border-color: #6b38d4;
+  box-shadow: 0 0 15px rgba(107, 56, 212, 0.1);
+  outline: none;
+}
+
+/* ── Agent 消息左侧色条 ── */
+.ai-accent { border-left: 4px solid var(--agent-color); }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(107, 56, 212, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 56, 212, 0.3);
+}
