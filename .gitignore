@@ -24,6 +24,10 @@ out/
 .DS_Store
 Thumbs.db
 
+# PRD skill / unrelated
+ref_prd/
+vibecoding-prd-skill.md
+
 # debug
 npm-debug.log*
 yarn-debug.log*

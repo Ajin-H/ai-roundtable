@@ -21,14 +21,16 @@
 
 ## 一键部署到 Vercel
 
-### 第一步：Fork 仓库
+### 第一步：克隆仓库
 
-点击本页右上角 **Fork**，将代码复制到你自己的 GitHub 账号下。
+```bash
+git clone https://github.com/Ajin-H/ai-roundtable.git
+```
 
 ### 第二步：在 Vercel 导入项目
 
 1. 打开 [vercel.com](https://vercel.com)，登录后点击 **Add New → Project**
-2. 选择你刚才 Fork 的仓库，点击 **Import**
+2. 选择你导入的仓库，点击 **Import**
 3. 在 **Environment Variables** 中添加：
 
    | 变量名 | 值 |
@@ -51,7 +53,7 @@
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/你的用户名/roundtable.git
+git clone https://github.com/Ajin-H/ai-roundtable.git
 cd roundtable
 
 # 2. 安装依赖
