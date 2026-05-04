@@ -16,7 +16,9 @@ export function AgentMessage({
   onRetry,
 }: AgentMessageProps) {
   const agentColor = message.agentColor || '#6b38d4'
-  const showRetry = !isStreaming && onRetry && message.content.includes('[输出中断')
+  // Show retry when the message contains any error indicator
+  const isError = /[⚠[【]|失败|无效|过于频繁/.test(message.content)
+  const showRetry = !isStreaming && onRetry && isError
 
   return (
     <div

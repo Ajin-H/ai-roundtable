@@ -91,8 +91,15 @@ export async function POST(request: Request) {
             try {
               const args = JSON.parse(toolCallArgs)
               const query = args.query
-              if (query) {
-                controller.enqueue(encoder.encode(`1:${JSON.stringify(query)}\n`))
+              if (!query) {
+                controller.enqueue(
+                  encoder.encode(`0:${JSON.stringify('\n\n[搜索参数异常，请重试]')}\n`)
+                )
+              } else {
+                const hasSearchKey = !!(tavilyKey || process.env.TAVILY_API_KEY)
+                if (hasSearchKey) {
+                  controller.enqueue(encoder.encode(`1:${JSON.stringify(query)}\n`))
+                }
 
                 const searchResults = await performSearch(query, tavilyKey)
 
@@ -137,7 +144,9 @@ export async function POST(request: Request) {
                 }
               }
             } catch {
-              // search failed, content already streamed
+              controller.enqueue(
+                encoder.encode(`0:${JSON.stringify('\n\n[搜索处理失败，请重试]')}\n`)
+              )
             }
           }
 
