@@ -43,7 +43,7 @@ export interface ApiKeys {
 export type Provider = keyof ApiKeys
 
 export const PROVIDER_MODELS: Record<Provider, string[]> = {
-  deepseek: ['deepseek-chat', 'deepseek-reasoner'],
+  deepseek: ['deepseek-v4-flash', 'deepseek-v4-pro'],
   qianwen: ['qwen-turbo', 'qwen-plus', 'qwen-max', 'qwen-long'],
   openai: ['gpt-4o', 'gpt-4o-mini', 'gpt-4-turbo'],
   tavily: [],

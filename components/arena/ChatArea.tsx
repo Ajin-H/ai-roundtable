@@ -65,17 +65,17 @@ ${agent.systemPrompt}`
   )
 
   const buildMessagesForApi = useCallback(
-    (agent: Agent, roundType: 'initial' | 'debate') => {
+    (agent: Agent, roundType: 'initial' | 'debate', messageList: Message[]) => {
       const system = buildSystemPrompt(agent, roundType)
 
       const history: { role: 'system' | 'user' | 'assistant'; content: string }[] = [
         { role: 'system', content: system },
       ]
 
-      for (const msg of messages) {
+      for (const msg of messageList) {
         if (msg.role === 'user') {
           history.push({ role: 'user', content: msg.content })
-        } else if (msg.role === 'agent') {
+        } else if (msg.role === 'agent' && msg.content) {
           history.push({
             role: 'assistant',
             content: `[${msg.agentName}] ${msg.content}`,
@@ -85,24 +85,25 @@ ${agent.systemPrompt}`
 
       return history
     },
-    [messages, buildSystemPrompt]
+    [buildSystemPrompt]
   )
 
   const streamAgentResponse = useCallback(
     async (
       agent: Agent,
       messageId: string,
-      roundType: 'initial' | 'debate'
-    ): Promise<void> => {
+      roundType: 'initial' | 'debate',
+      contextMessages: Message[]
+    ): Promise<string> => {
       const apiKey = keys[agent.provider]
       if (!apiKey) {
         updateMessage(messageId, {
           content: `⚠ 未配置 ${agent.provider} 的 API 密钥，请前往设置填写`,
         })
-        return
+        return ''
       }
 
-      const messagesForApi = buildMessagesForApi(agent, roundType)
+      const messagesForApi = buildMessagesForApi(agent, roundType, contextMessages)
       abortRef.current = new AbortController()
 
       try {
@@ -125,13 +126,13 @@ ${agent.systemPrompt}`
           if (res.status === 401 || res.status === 403) errorMsg = 'API 密钥无效，请检查设置'
           else if (res.status === 429) errorMsg = '请求过于频繁，请稍后重试'
           updateMessage(messageId, { content: errorMsg })
-          return
+          return errorMsg
         }
 
         const reader = res.body?.getReader()
         if (!reader) {
           updateMessage(messageId, { content: '请求失败，请检查网络' })
-          return
+          return '请求失败，请检查网络'
         }
 
         const decoder = new TextDecoder()
@@ -167,20 +168,28 @@ ${agent.systemPrompt}`
 
           updateMessage(messageId, { content: fullContent })
         }
+        return fullContent
       } catch (err: unknown) {
         if (err instanceof Error && err.name === 'AbortError') {
-          updateMessage(messageId, { content: (messages.find(m => m.id === messageId)?.content || '') + '\n\n[输出中断，请重试]' })
-          return
+          const partial = contextMessages.find(m => m.id === messageId)?.content || ''
+          updateMessage(messageId, { content: partial + '\n\n[输出中断，请重试]' })
+          return partial
         }
         updateMessage(messageId, { content: '请求失败，请检查网络' })
+        return '请求失败，请检查网络'
       }
     },
-    [keys, buildMessagesForApi, updateMessage, messages]
+    [keys, buildMessagesForApi, updateMessage]
   )
 
   const runAllAgents = useCallback(
-    async (roundType: 'initial' | 'debate') => {
+    async (roundType: 'initial' | 'debate', userMsg?: Message) => {
       setPhase('streaming')
+      // Start with rendered messages + the just-added user message (not yet rendered)
+      let messageList = [...messages]
+      if (userMsg) {
+        messageList = [...messageList, userMsg]
+      }
 
       for (const agent of enabledAgents) {
         setStreamingAgentId(agent.id)
@@ -199,22 +208,25 @@ ${agent.systemPrompt}`
           createdAt: new Date().toISOString(),
         }
         addMessage(placeholder)
+        messageList = [...messageList, placeholder]
 
-        await streamAgentResponse(agent, msgId, roundType)
+        const finalContent = await streamAgentResponse(agent, msgId, roundType, messageList)
+        messageList = messageList.map((m) =>
+          m.id === msgId ? { ...m, content: finalContent } : m
+        )
         setStreamingAgentId(null)
       }
 
       setPhase('waiting-debate')
       setCurrentRound((r) => r + 1)
     },
-    [enabledAgents, currentRound, addMessage, streamAgentResponse]
+    [enabledAgents, currentRound, addMessage, streamAgentResponse, messages]
   )
 
   const handleSend = useCallback(
     async (text: string) => {
       if (!hasAgents) return
 
-      // Create conversation if first message
       if (!activeConversation) {
         createConversation(text)
       }
@@ -230,7 +242,7 @@ ${agent.systemPrompt}`
       addMessage(userMsg)
       setCurrentRound(2)
 
-      await runAllAgents('initial')
+      await runAllAgents('initial', userMsg)
     },
     [hasAgents, activeConversation, createConversation, addMessage, runAllAgents]
   )
@@ -254,7 +266,7 @@ ${agent.systemPrompt}`
         createdAt: new Date().toISOString(),
       }
       addMessage(userMsg)
-      await runAllAgents('debate')
+      await runAllAgents('debate', userMsg)
       setPhase('waiting-debate')
     },
     [addMessage, currentRound, runAllAgents]
@@ -267,10 +279,13 @@ ${agent.systemPrompt}`
       const agent = agents.find((a) => a.id === msg.agentId)
       if (!agent) return
 
+      const msgIndex = messages.findIndex((m) => m.id === messageId)
+      const contextMessages = messages.slice(0, msgIndex)
+
       const roundType = msg.roundType
       const rerun = async () => {
         setStreamingAgentId(agent.id)
-        await streamAgentResponse(agent, messageId, roundType)
+        await streamAgentResponse(agent, messageId, roundType, contextMessages)
         setStreamingAgentId(null)
       }
       rerun()

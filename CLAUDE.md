@@ -109,4 +109,7 @@ cp .env.local.example .env.local
 # 编辑 .env.local，填入 ACCESS_PASSWORD
 npm run dev
 # 访问 http://localhost:3000
+
+# 如果遇到静态资源 404（webpack 缓存损坏），清缓存重启：
+npm run dev:clean
 ```

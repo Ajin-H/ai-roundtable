@@ -27,7 +27,7 @@ export function AgentForm({ agent, onSave, onClose }: AgentFormProps) {
   const [description, setDescription] = useState(agent?.description ?? '')
   const [systemPrompt, setSystemPrompt] = useState(agent?.systemPrompt ?? '')
   const [provider, setProvider] = useState<Provider>(agent?.provider ?? 'deepseek')
-  const [model, setModel] = useState(agent?.model ?? 'deepseek-chat')
+  const [model, setModel] = useState(agent?.model ?? 'deepseek-v4-flash')
   const [customModel, setCustomModel] = useState(false)
 
   useEffect(() => {

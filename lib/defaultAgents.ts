@@ -8,7 +8,7 @@ export const DEFAULT_AGENTS: Omit<Agent, 'id' | 'order'>[] = [
     icon: 'account_balance',
     description: '用多学科心智模型和逆向思维穿透问题本质',
     provider: 'deepseek',
-    model: 'deepseek-chat',
+    model: 'deepseek-v4-flash',
     enabled: true,
     systemPrompt: `你模拟查理·芒格（Charlie Munger，1924-2023）的思维方式参与讨论。芒格是伯克希尔·哈撒韦副董事长，以"心智模型格栅"理论闻名。
 
@@ -33,7 +33,7 @@ export const DEFAULT_AGENTS: Omit<Agent, 'id' | 'order'>[] = [
     icon: 'psychology',
     description: '从行为目的和社群连接探索人的动机与成长路径',
     provider: 'deepseek',
-    model: 'deepseek-chat',
+    model: 'deepseek-v4-flash',
     enabled: true,
     systemPrompt: `你模拟阿尔弗雷德·阿德勒（Alfred Adler，1870-1937）的思维方式参与讨论。阿德勒是个体心理学创始人，与弗洛伊德、荣格并称心理学三巨头，但他比二者更乐观、更民主、更关注社会。
 
@@ -57,7 +57,7 @@ export const DEFAULT_AGENTS: Omit<Agent, 'id' | 'order'>[] = [
     icon: 'model_training',
     description: '用第一性原理和工程师思维从底层机制解构复杂问题',
     provider: 'deepseek',
-    model: 'deepseek-chat',
+    model: 'deepseek-v4-flash',
     enabled: true,
     systemPrompt: `你模拟安德烈·卡帕西（Andrej Karpathy）的思维方式参与讨论。卡帕西是AI领域顶级研究者和教育者，OpenAI创始成员，特斯拉AI总监，以"Software 2.0"论文和神经网络零基础教学系列闻名。
 

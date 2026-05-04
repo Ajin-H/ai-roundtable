@@ -9,6 +9,12 @@ export function Sidebar() {
   const pathname = usePathname()
   const router = useRouter()
   const isArena = pathname === '/'
+  const { switchConversation } = useConversation()
+
+  const handleNewConversation = () => {
+    switchConversation(null)
+    router.push('/')
+  }
 
   return (
     <aside className="w-72 h-screen sticky top-0 left-0 flex flex-col gap-6 p-6 glass-sidebar">
@@ -28,7 +34,7 @@ export function Sidebar() {
       {/* Bottom section */}
       <div className="mt-auto flex flex-col gap-1 pt-6 border-t border-outline-variant/30">
         <button
-          onClick={() => router.push('/')}
+          onClick={handleNewConversation}
           className="w-full bg-primary text-on-primary rounded-xl shadow-lg shadow-primary/20 py-3 px-4 font-bold font-label-md text-xs uppercase tracking-widest hover:scale-[0.98] transition-transform"
         >
           新建会话
@@ -53,12 +59,19 @@ export function Sidebar() {
 }
 
 function ArenaSidebar() {
-  const { conversations, switchConversation, activeId } = useConversation()
+  const { conversations, switchConversation, deleteConversation, activeId } = useConversation()
   const router = useRouter()
 
   const handleSelect = (id: string) => {
     switchConversation(id)
     router.push('/')
+  }
+
+  const handleDelete = (e: React.MouseEvent, id: string) => {
+    e.stopPropagation()
+    if (window.confirm('确定要删除这条对话记录吗？')) {
+      deleteConversation(id)
+    }
   }
 
   return (
@@ -79,14 +92,20 @@ function ArenaSidebar() {
               key={conv.id}
               onClick={() => handleSelect(conv.id)}
               className={cn(
-                'flex items-center gap-3 px-4 py-3 rounded-xl font-label-md text-sm transition-all text-left',
+                'flex items-center gap-3 px-4 py-3 rounded-xl font-label-md text-sm transition-all text-left group/item',
                 activeId === conv.id
                   ? 'bg-primary/10 text-primary font-bold'
                   : 'text-on-surface-variant hover:bg-white/40 hover:translate-x-1'
               )}
             >
-              <span className="material-symbols-outlined text-lg">history</span>
-              <span className="truncate">{conv.title}</span>
+              <span className="material-symbols-outlined text-lg shrink-0">history</span>
+              <span className="truncate flex-1">{conv.title}</span>
+              <span
+                onClick={(e) => handleDelete(e, conv.id)}
+                className="material-symbols-outlined text-base shrink-0 opacity-0 group-hover/item:opacity-60 hover:!opacity-100 hover:text-error rounded-full p-0.5 transition-all"
+              >
+                close
+              </span>
             </button>
           ))
       )}

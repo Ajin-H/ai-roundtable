@@ -8,6 +8,7 @@ const LOCKOUT_SECONDS = 60
 export function PasswordGate({ children }: { children: React.ReactNode }) {
   const [authed, setAuthed] = useState(false)
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [attempts, setAttempts] = useState(0)
   const [lockout, setLockout] = useState(0)
@@ -37,6 +38,10 @@ export function PasswordGate({ children }: { children: React.ReactNode }) {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (lockout > 0) return
+    if (!password.trim()) {
+      setError('请输入访问密码')
+      return
+    }
 
     setError('')
     try {
@@ -80,17 +85,29 @@ export function PasswordGate({ children }: { children: React.ReactNode }) {
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <input
-            ref={inputRef}
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="输入密码"
-            className={`custom-input px-4 py-3 rounded-xl text-body-md text-center ${
-              error ? 'border-error bg-error-container/10' : ''
-            }`}
-            disabled={lockout > 0}
-          />
+          <div className="relative">
+            <input
+              ref={inputRef}
+              type={showPassword ? 'text' : 'password'}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="输入密码"
+              className={`custom-input px-4 py-3 pr-12 rounded-xl text-body-md text-center w-full ${
+                error ? 'border-error bg-error-container/10' : ''
+              }`}
+              disabled={lockout > 0}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg hover:bg-white/40 transition-colors"
+              tabIndex={-1}
+            >
+              <span className="material-symbols-outlined text-on-surface-variant text-xl">
+                {showPassword ? 'visibility_off' : 'visibility'}
+              </span>
+            </button>
+          </div>
 
           {error && (
             <p className="text-caption text-error text-center">{error}</p>
@@ -104,10 +121,10 @@ export function PasswordGate({ children }: { children: React.ReactNode }) {
 
           <button
             type="submit"
-            disabled={lockout > 0 || !password.trim()}
+            disabled={lockout > 0}
             className={`py-3 rounded-xl font-bold transition-all duration-150 w-full
               ${
-                lockout > 0 || !password.trim()
+                lockout > 0
                   ? 'bg-outline/20 text-on-surface-variant/40 cursor-not-allowed'
                   : 'vibrant-gradient text-on-primary shadow-lg shadow-primary/20 hover:scale-[0.98] cursor-pointer'
               }`}

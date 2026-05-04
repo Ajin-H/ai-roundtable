@@ -3,6 +3,9 @@ import { Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import { MeshBg } from '@/components/layout/MeshBg'
 import { PasswordGate } from '@/components/layout/PasswordGate'
+import { ConversationProvider } from '@/hooks/useConversation'
+import { ToastProvider } from '@/hooks/useToast'
+import { StorageBanner } from '@/components/layout/StorageBanner'
 
 const jakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -28,8 +31,15 @@ export default function RootLayout({
         />
       </head>
       <body className={jakartaSans.className}>
-        <MeshBg />
-        <PasswordGate>{children}</PasswordGate>
+        <ToastProvider>
+          <ConversationProvider>
+            <MeshBg />
+            <PasswordGate>
+              {children}
+              <StorageBanner />
+            </PasswordGate>
+          </ConversationProvider>
+        </ToastProvider>
       </body>
     </html>
   )

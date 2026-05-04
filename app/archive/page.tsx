@@ -1,14 +1,47 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import { AppShell } from '@/components/layout/AppShell'
 import { useConversation } from '@/hooks/useConversation'
+import { checkStorageQuota } from '@/lib/storage'
 import { formatTime } from '@/lib/utils'
 
 export default function ArchivePage() {
   const router = useRouter()
   const { conversations, deleteConversation, switchConversation } =
     useConversation()
+  const [storageInfo, setStorageInfo] = useState<{
+    usedBytes: number
+    remainingBytes: number
+    totalBytes: number
+    isLow: boolean
+  } | null>(null)
+
+  useEffect(() => {
+    checkStorageQuota().then((quota) => {
+      if (quota.total === Infinity) {
+        setStorageInfo(null)
+        return
+      }
+      setStorageInfo({
+        usedBytes: quota.total - quota.remaining,
+        remainingBytes: quota.remaining,
+        totalBytes: quota.total,
+        isLow: quota.isLow,
+      })
+    })
+  }, [])
+
+  function formatBytes(bytes: number): string {
+    if (bytes < 1024) return `${bytes}B`
+    if (bytes < 1024 * 1024) {
+      const kb = bytes / 1024
+      return kb < 10 ? `${kb.toFixed(1)}KB` : `${Math.round(kb)}KB`
+    }
+    const mb = bytes / 1024 / 1024
+    return mb < 10 ? `${mb.toFixed(1)}MB` : `${Math.round(mb)}MB`
+  }
 
   const handleOpen = (id: string) => {
     switchConversation(id)
@@ -31,10 +64,31 @@ export default function ArchivePage() {
       <div className="p-8 max-w-5xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-h1 text-on-surface">历史记录</h1>
-          <p className="text-body-md text-on-surface-variant mt-1">
-            你的所有圆桌记录
-          </p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-h1 text-on-surface">历史记录</h1>
+              <p className="text-body-md text-on-surface-variant mt-1">
+                你的所有圆桌记录
+              </p>
+            </div>
+            {storageInfo && (
+              <div
+                className={`flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-label-md shrink-0
+                  ${storageInfo.isLow
+                    ? 'bg-amber-50/80 text-amber-700 border border-amber-200'
+                    : 'bg-white/40 text-on-surface-variant border border-outline-variant/30'
+                  }`}
+              >
+                <span className="material-symbols-outlined text-[14px]">
+                  {storageInfo.isLow ? 'warning_amber' : 'database'}
+                </span>
+                <span className="sm:inline">
+                  {formatBytes(storageInfo.usedBytes)} / {formatBytes(storageInfo.totalBytes)}
+                  {storageInfo.isLow && ' 空间不足'}
+                </span>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Conversation list */}
